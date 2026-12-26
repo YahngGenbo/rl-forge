@@ -1,0 +1,32 @@
+# TD3 on Pendulum-v1 (continuous actions).
+algorithm: td3
+env:
+  id: Pendulum-v1
+  reward_scale: 1.0
+  clip_reward: null
+  frame_stack: null
+agent:
+  hidden_sizes: [128, 128]
+  actor_lr: 0.001
+  critic_lr: 0.001
+  gamma: 0.99
+  tau: 0.005
+  batch_size: 128
+  buffer_capacity: 100000
+  learning_starts: 1000
+  train_frequency: 1
+  exploration_noise: 0.1
+  policy_noise: 0.2
+  noise_clip: 0.5
+  policy_delay: 2
+  max_grad_norm: 0.5
+  device: cpu
+train:
+  seed: 0
+  total_steps: 60000
+  eval_interval: 5000
+  eval_episodes: 10
+  log_dir: runs/td3_pendulum
+  deterministic: false
+  use_tensorboard: false
+  torch_threads: null

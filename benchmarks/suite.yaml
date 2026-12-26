@@ -1,0 +1,20 @@
+# Benchmark suite for the v1.0.0 release.
+# Each run trains one independent agent per seed with a single CPU thread.
+# Evaluation is deterministic (greedy / mean action) on 10 fixed-seed episodes.
+seeds: [0, 1, 2, 3, 4]
+runs:
+  - name: dqn_cartpole
+    label: DQN (Double + Dueling)
+    config: configs/dqn/cartpole.yaml
+  - name: ppo_cartpole
+    label: PPO
+    config: configs/ppo/cartpole.yaml
+  - name: ddpg_pendulum
+    label: DDPG
+    config: configs/ddpg/pendulum.yaml
+  - name: td3_pendulum
+    label: TD3
+    config: configs/td3/pendulum.yaml
+  - name: sac_pendulum
+    label: SAC (auto entropy)
+    config: configs/sac/pendulum.yaml

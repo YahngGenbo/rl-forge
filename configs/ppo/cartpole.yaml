@@ -1,0 +1,36 @@
+# PPO with a Categorical policy on CartPole-v1.
+algorithm: ppo
+env:
+  id: CartPole-v1
+  reward_scale: 1.0
+  clip_reward: null
+  frame_stack: null
+agent:
+  hidden_sizes: [64, 64]
+  hidden_activation: tanh
+  learning_rate: 0.0005
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  clip_value_loss: true
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  n_steps: 1024
+  n_epochs: 10
+  minibatch_size: 64
+  normalize_advantage: true
+  target_kl: null
+  log_std_init: 0.0
+  anneal_lr: true
+  orthogonal_init: false
+  device: cpu
+train:
+  seed: 0
+  total_steps: 102400
+  eval_interval: 10240
+  eval_episodes: 10
+  log_dir: runs/ppo_cartpole
+  deterministic: false
+  use_tensorboard: false
+  torch_threads: null

@@ -1,0 +1,6 @@
+run,label,algorithm,env,seeds,best_return_mean,best_return_std,final_return_mean,final_return_std,final_mean_length,steps_per_seed,wall_time_mean_sec,config
+dqn_cartpole,DQN (Double + Dueling),dqn,CartPole-v1,0 1 2 3 4,500.000000,0.000000,254.960000,200.132012,254.960000,60000,104.433400,configs/dqn/cartpole.yaml
+ppo_cartpole,PPO,ppo,CartPole-v1,0 1 2 3 4,498.080000,2.452264,391.880000,129.296549,391.880000,102400,66.013600,configs/ppo/cartpole.yaml
+ddpg_pendulum,DDPG,ddpg,Pendulum-v1,0 1 2 3 4,-123.128569,8.527103,-127.159407,9.285440,200.000000,60000,202.051600,configs/ddpg/pendulum.yaml
+td3_pendulum,TD3,td3,Pendulum-v1,0 1 2 3 4,-123.187022,8.556456,-127.009428,9.261023,200.000000,60000,202.078200,configs/td3/pendulum.yaml
+sac_pendulum,SAC (auto entropy),sac,Pendulum-v1,0 1 2 3 4,-121.998599,7.969571,-122.291916,8.206748,200.000000,40000,192.827600,configs/sac/pendulum.yaml
